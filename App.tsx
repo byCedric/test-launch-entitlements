@@ -8,6 +8,8 @@ export default function App() {
 
   function onSignIn() {
     setMessage('Signing in...');
+    setUser(null);
+    
     AppleAuthentication.signInAsync({
       requestedScopes: [
         AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
@@ -32,7 +34,7 @@ export default function App() {
         onPress={onSignIn}
       />
 
-      {!!message && (<View><Text style={styles.message}>{message}</Text></View>)}
+      {(message && !user) && (<View><Text style={styles.message}>{message}</Text></View>)}
       
       {user !== null && (<View>
         <Text style={styles.message}>Hi {user.fullName.givenName}</Text>
